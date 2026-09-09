@@ -30,6 +30,7 @@ Thank you for your interest in contributing to Gortb! This document provides gui
 - Update documentation for any new or modified functionality
 - Include examples in godoc comments
 - Keep the README.md up to date
+- Add an entry to CHANGELOG.md under "Unreleased"
 
 ## Pull Request Process
 
@@ -42,10 +43,12 @@ Thank you for your interest in contributing to Gortb! This document provides gui
 
 ## Testing
 
-To run the tests:
+To run the same checks as CI:
 
 ```bash
-go test ./...
+gofmt -l .        # should print nothing
+go vet ./...
+go test -race ./...
 ```
 
 ## Reporting Issues

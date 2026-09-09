@@ -1,11 +1,13 @@
 package gortb
 
+// Device provides information pertaining to the device through which the
+// user is interacting (OpenRTB 2.5 section 3.2.18).
 type Device struct {
 	UA             string      `json:"ua,omitempty"`
-	Geo            *Geo        `json:"geo,omitempty" `
+	Geo            *Geo        `json:"geo,omitempty"`
 	DNT            int         `json:"dnt,omitempty"`
-	LMT            int         `json:"lmt,omitempty" `
-	IP             string      `json:"ip,omitempty" `
+	LMT            int         `json:"lmt,omitempty"`
+	IP             string      `json:"ip,omitempty"`
 	IPv6           string      `json:"ipv6,omitempty"`
 	DeviceType     int         `json:"devicetype,omitempty"`
 	Make           string      `json:"make,omitempty"`

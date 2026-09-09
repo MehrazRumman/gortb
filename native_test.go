@@ -1,8 +1,8 @@
 package gortb
 
 import (
-	"testing"
 	"encoding/json"
+	"testing"
 )
 
 func TestNative(t *testing.T) {

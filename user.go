@@ -1,5 +1,7 @@
 package gortb
 
+// User contains information known or derived about the human user of the
+// device, i.e. the audience for advertising (OpenRTB 2.5 section 3.2.20).
 type User struct {
 	ID         string      `json:"id,omitempty"`
 	BuyerUID   string      `json:"buyeruid,omitempty"`

@@ -1,5 +1,7 @@
 package gortb
 
+// Site describes the website in which the ad will be shown. Only applicable
+// and recommended for websites, not native apps (OpenRTB 2.5 section 3.2.13).
 type Site struct {
 	ID            string      `json:"id,omitempty"`
 	Name          string      `json:"name,omitempty"`

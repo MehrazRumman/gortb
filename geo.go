@@ -1,5 +1,7 @@
 package gortb
 
+// Geo encapsulates geographic location information for a device or user
+// (OpenRTB 2.5 section 3.2.19).
 type Geo struct {
 	Lat           float64     `json:"lat,omitempty"`
 	Lon           float64     `json:"lon,omitempty"`

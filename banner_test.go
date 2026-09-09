@@ -55,11 +55,11 @@ func TestBanner(t *testing.T) {
 			wantErr: ErrInvalidVCM,
 		},
 		{
-			name: "invalid expdir low",
+			name: "valid expdir",
 			banner: &Banner{
 				W:      300,
 				H:      250,
-				ExpDir: 0,
+				ExpDir: []int{1, 5},
 			},
 			wantErr: nil,
 		},
@@ -68,7 +68,7 @@ func TestBanner(t *testing.T) {
 			banner: &Banner{
 				W:      300,
 				H:      250,
-				ExpDir: 7,
+				ExpDir: []int{1, 7},
 			},
 			wantErr: ErrInvalidExpDir,
 		},
@@ -101,7 +101,7 @@ func TestBannerWithJSON(t *testing.T) {
 		"id": "test_banner",
 		"topframe": 1,
 		"vcm": 0,
-		"expdir": 1
+		"expdir": [1, 2]
 	}`
 
 	var banner Banner

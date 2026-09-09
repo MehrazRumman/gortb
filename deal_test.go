@@ -1,8 +1,8 @@
 package gortb
 
 import (
-	"testing"
 	"encoding/json"
+	"testing"
 )
 
 func TestDeal(t *testing.T) {
@@ -19,7 +19,7 @@ func TestDeal(t *testing.T) {
 				BidFloorCur: "USD",
 				At:          2,
 				WSeat:       []string{"seat1", "seat2"},
-				WAdmin:      []string{"admin1"},
+				WADomain:    []string{"advertiser.com"},
 			},
 			wantErr: nil,
 		},
@@ -50,7 +50,7 @@ func TestDealWithJSON(t *testing.T) {
 		"bidfloorcur": "USD",
 		"at": 2,
 		"wseat": ["seat1", "seat2"],
-		"wadmin": ["admin1"]
+		"wadomain": ["advertiser.com"]
 	}`
 
 	var deal Deal

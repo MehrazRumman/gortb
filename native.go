@@ -8,6 +8,8 @@ var (
 	ErrMissingRequest = errors.New("native request field is required")
 )
 
+// Native represents a native type impression, whose request payload follows
+// the OpenRTB Dynamic Native Ads API (OpenRTB 2.5 section 3.2.9).
 type Native struct {
 	Request string      `json:"request" binding:"required"`
 	Ver     string      `json:"ver,omitempty"`

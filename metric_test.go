@@ -29,12 +29,13 @@ func TestMetric(t *testing.T) {
 			wantErr: ErrMissingType,
 		},
 		{
-			name: "missing value",
+			name: "zero value is valid",
 			metric: &Metric{
 				Type:   "viewability",
+				Value:  0,
 				Vendor: "vendor1",
 			},
-			wantErr: ErrMissingValue,
+			wantErr: nil,
 		},
 	}
 

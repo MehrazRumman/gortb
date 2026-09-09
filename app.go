@@ -6,29 +6,32 @@ import (
 
 // Validation errors for App
 var (
-	ErrMissingAppID = errors.New("app missing required ID")
+	ErrMissingAppID         = errors.New("app missing required ID")
 	ErrInvalidPrivacyPolicy = errors.New("app privacy policy must be 0 or 1")
-	ErrInvalidPaid = errors.New("app paid field must be 0 or 1")
+	ErrInvalidPaid          = errors.New("app paid field must be 0 or 1")
 )
 
+// App describes the non-browser application in which the ad will be shown.
+// Only applicable and recommended for native apps (OpenRTB 2.5 section 3.2.14).
 type App struct {
-	ID            string   `json:"id" binding:"required"`
-	Name          string   `json:"name,omitempty"`
-	Bundle        string   `json:"bundle,omitempty"`
-	Domain        string   `json:"domain,omitempty"`
-	StoreURL      string   `json:"storeurl,omitempty"`
-	Cat           []string `json:"cat,omitempty"`
-	SectionCat    []string `json:"sectioncat,omitempty"`
-	PageCat       []string `json:"pagecat,omitempty"`
-	Ver           string   `json:"ver,omitempty"`
-	PrivacyPolicy int      `json:"privacypolicy,omitempty"`
-	Paid          int      `json:"paid,omitempty"`
-	Publisher     *Publisher `json:"publisher,omitempty"`
-	Content       *Content   `json:"content,omitempty"`
-	Keywords      string    `json:"keywords,omitempty"`
+	ID            string      `json:"id" binding:"required"`
+	Name          string      `json:"name,omitempty"`
+	Bundle        string      `json:"bundle,omitempty"`
+	Domain        string      `json:"domain,omitempty"`
+	StoreURL      string      `json:"storeurl,omitempty"`
+	Cat           []string    `json:"cat,omitempty"`
+	SectionCat    []string    `json:"sectioncat,omitempty"`
+	PageCat       []string    `json:"pagecat,omitempty"`
+	Ver           string      `json:"ver,omitempty"`
+	PrivacyPolicy int         `json:"privacypolicy,omitempty"`
+	Paid          int         `json:"paid,omitempty"`
+	Publisher     *Publisher  `json:"publisher,omitempty"`
+	Content       *Content    `json:"content,omitempty"`
+	Keywords      string      `json:"keywords,omitempty"`
 	Ext           interface{} `json:"ext,omitempty"`
 }
 
+// Validate performs validation on the App object according to OpenRTB 2.5 rules
 func (a *App) Validate() error {
 	// Check required fields
 	if a.ID == "" {
@@ -44,6 +47,6 @@ func (a *App) Validate() error {
 	if a.Paid != 0 && a.Paid != 1 {
 		return ErrInvalidPaid
 	}
-	
+
 	return nil
 }

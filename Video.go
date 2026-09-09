@@ -9,6 +9,7 @@ var (
 	ErrMissingDimensions = errors.New("video width and height are required")
 )
 
+// Video represents an in-stream video impression (OpenRTB 2.5 section 3.2.7).
 type Video struct {
 	MIMEs          []string    `json:"mimes" binding:"required"`
 	MinDuration    int         `json:"minduration,omitempty"`

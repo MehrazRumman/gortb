@@ -1,5 +1,7 @@
 package gortb
 
+// Content describes the content in which the impression will appear, which may
+// be syndicated or non-syndicated (OpenRTB 2.5 section 3.2.16).
 type Content struct {
 	ID                 string      `json:"id,omitempty"`
 	Episode            int         `json:"episode,omitempty"`
@@ -13,8 +15,8 @@ type Content struct {
 	Producer           *Producer   `json:"producer,omitempty"`
 	URL                string      `json:"url,omitempty"`
 	Cat                []string    `json:"cat,omitempty"`
-	Probq              int         `json:"probq,omitempty"`
-	VideoQuality       int         `json:"videoquality,omitempty"` // Deprecated
+	ProdQ              int         `json:"prodq,omitempty"`
+	VideoQuality       int         `json:"videoquality,omitempty"` // Deprecated in OpenRTB 2.5; use ProdQ
 	Context            int         `json:"context,omitempty"`
 	ContentRating      string      `json:"contentrating,omitempty"`
 	UserRating         string      `json:"userrating,omitempty"`

@@ -9,6 +9,7 @@ var (
 	ErrMissingMIMEsAudio = errors.New("audio missing required MIMEs")
 )
 
+// Audio represents an audio type impression (OpenRTB 2.5 section 3.2.8).
 type Audio struct {
 	MIMEs         []string    `json:"mimes" binding:"required"`
 	MinDuration   int         `json:"minduration,omitempty"`

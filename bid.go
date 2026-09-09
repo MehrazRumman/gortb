@@ -11,6 +11,8 @@ var (
 	ErrInvalidPrice = errors.New("bid price must be greater than 0")
 )
 
+// Bid is an offer to buy a specific impression under certain business terms
+// (OpenRTB 2.5 section 4.2.3).
 type Bid struct {
 	ID             string      `json:"id" binding:"required"`
 	ImpID          string      `json:"impid" binding:"required"`

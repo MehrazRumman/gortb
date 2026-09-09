@@ -2,7 +2,6 @@ package gortb
 
 import (
 	"encoding/json"
-	"errors"
 	"testing"
 )
 
@@ -16,7 +15,7 @@ func TestBidRequest(t *testing.T) {
 			name: "valid request with site",
 			request: &BidRequest{
 				ID:   "test-id",
-				Imp:  []Imp{{ID: "1", Banner: &Banner{}}},
+				Imp:  []Imp{{ID: "1", Banner: &Banner{W: 300, H: 250}}},
 				Site: &Site{},
 			},
 			wantErr: nil,
@@ -25,8 +24,8 @@ func TestBidRequest(t *testing.T) {
 			name: "valid request with app",
 			request: &BidRequest{
 				ID:  "test-id",
-				Imp: []Imp{{ID: "1", Banner: &Banner{}}},
-				App: &App{},
+				Imp: []Imp{{ID: "1", Banner: &Banner{W: 300, H: 250}}},
+				App: &App{ID: "app-1"},
 			},
 			wantErr: nil,
 		},
@@ -62,7 +61,25 @@ func TestBidRequest(t *testing.T) {
 				ID:  "test-id",
 				Imp: []Imp{{ID: "1"}},
 			},
-			wantErr: errors.New("bid request must contain either site or app"),
+			wantErr: ErrMissingSiteOrApp,
+		},
+		{
+			name: "invalid app",
+			request: &BidRequest{
+				ID:  "test-id",
+				Imp: []Imp{{ID: "1", Banner: &Banner{W: 300, H: 250}}},
+				App: &App{},
+			},
+			wantErr: ErrMissingAppID,
+		},
+		{
+			name: "invalid impression",
+			request: &BidRequest{
+				ID:   "test-id",
+				Imp:  []Imp{{ID: "1"}},
+				Site: &Site{},
+			},
+			wantErr: ErrNoMediaPresent,
 		},
 	}
 
@@ -74,7 +91,7 @@ func TestBidRequest(t *testing.T) {
 					t.Errorf("BidRequest.Validate() error = nil, wantErr = %v", tt.wantErr)
 					return
 				}
-				if err.Error() != tt.wantErr.Error() {
+				if !containsErr(err, tt.wantErr) {
 					t.Errorf("BidRequest.Validate() error = %v, wantErr = %v", err, tt.wantErr)
 				}
 				return
@@ -92,7 +109,7 @@ func TestBidRequestWithJSON(t *testing.T) {
 		"imp": [
 			{
 				"id": "1",
-				"banner": {}
+				"banner": {"w": 300, "h": 250}
 			}
 		],
 		"site": {}
