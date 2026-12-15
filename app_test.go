@@ -21,12 +21,13 @@ func TestApp(t *testing.T) {
 			wantErr: nil,
 		},
 		{
-			name: "missing id",
+			name: "missing id is allowed",
 			app: &App{
+				Bundle:        "com.example.app",
 				PrivacyPolicy: 1,
 				Paid:          0,
 			},
-			wantErr: ErrMissingAppID,
+			wantErr: nil,
 		},
 		{
 			name: "invalid privacy policy",

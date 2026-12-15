@@ -4,6 +4,32 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- `App.Validate` no longer requires `ID`. OpenRTB 2.5 section 3.2.14 lists it
+  as recommended, as it does `site.id`. The `id` key is now omitted when empty.
+- `Video.Validate` no longer requires `W` and `H`, which section 3.2.7 lists
+  as recommended.
+
+### Added
+
+- `BidRequest.Validate` rejects duplicate impression IDs with
+  `ErrDuplicateImpID` (section 3.2.4 requires them to be unique).
+- Runnable examples for `BidRequest.Validate` and `BidResponse.Validate`.
+
+### Changed
+
+- `SeatBid.Validate` wraps bid errors as `invalid bid: ...`. Use `errors.Is`
+  rather than comparing error strings.
+- Source file names are now all lowercase.
+
+### Deprecated
+
+- `ErrMissingAppID` and `ErrMissingDimensions` are no longer returned by any
+  validator.
+
 ## [1.1.0] - 2026-09-10
 
 ### Fixed
@@ -56,5 +82,6 @@ All notable changes to this project are documented here. The format follows
 - Initial public release covering the OpenRTB 2.5 object model with
   validation for request and response objects.
 
+[Unreleased]: https://github.com/MehrazRumman/gortb/compare/v1.1.0...HEAD
 [1.1.0]: https://github.com/MehrazRumman/gortb/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/MehrazRumman/gortb/releases/tag/v1.0.1

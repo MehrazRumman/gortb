@@ -4,8 +4,15 @@ import (
 	"errors"
 )
 
+// Validation errors for Video
 var (
 	ErrMissingMIMEsVideo = errors.New("video mimes are required")
+
+	// ErrMissingDimensions is no longer returned by Video.Validate. OpenRTB
+	// 2.5 section 3.2.7 lists w and h as recommended, not required. It is
+	// kept so existing code that references it still compiles.
+	//
+	// Deprecated: a Video without w/h is valid.
 	ErrMissingDimensions = errors.New("video width and height are required")
 )
 
@@ -16,8 +23,8 @@ type Video struct {
 	MaxDuration    int         `json:"maxduration,omitempty"`
 	Protocols      []int       `json:"protocols,omitempty"`
 	Protocol       int         `json:"protocol,omitempty"` // Deprecated
-	W              int         `json:"w,omitempty" binding:"required"`
-	H              int         `json:"h,omitempty" binding:"required"`
+	W              int         `json:"w,omitempty"`
+	H              int         `json:"h,omitempty"`
 	StartDelay     int         `json:"startdelay,omitempty"`
 	Placement      int         `json:"placement,omitempty"`
 	Linearity      int         `json:"linearity,omitempty"`
@@ -40,14 +47,10 @@ type Video struct {
 	Ext            interface{} `json:"ext,omitempty"`
 }
 
-// Validate checks if the Video object meets OpenRTB requirements
+// Validate performs validation on the Video object according to OpenRTB 2.5 rules
 func (v *Video) Validate() error {
 	if len(v.MIMEs) == 0 {
 		return ErrMissingMIMEsVideo
-	}
-
-	if v.W == 0 || v.H == 0 {
-		return ErrMissingDimensions
 	}
 
 	return nil

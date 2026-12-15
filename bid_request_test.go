@@ -68,9 +68,21 @@ func TestBidRequest(t *testing.T) {
 			request: &BidRequest{
 				ID:  "test-id",
 				Imp: []Imp{{ID: "1", Banner: &Banner{W: 300, H: 250}}},
-				App: &App{},
+				App: &App{Paid: 2},
 			},
-			wantErr: ErrMissingAppID,
+			wantErr: ErrInvalidPaid,
+		},
+		{
+			name: "duplicate impression ids",
+			request: &BidRequest{
+				ID: "test-id",
+				Imp: []Imp{
+					{ID: "1", Banner: &Banner{W: 300, H: 250}},
+					{ID: "1", Banner: &Banner{W: 728, H: 90}},
+				},
+				Site: &Site{},
+			},
+			wantErr: ErrDuplicateImpID,
 		},
 		{
 			name: "invalid impression",

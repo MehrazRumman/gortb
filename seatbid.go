@@ -2,8 +2,10 @@ package gortb
 
 import (
 	"errors"
+	"fmt"
 )
 
+// Validation errors for SeatBid
 var (
 	ErrInvalidBids = errors.New("seatbid must contain at least one bid")
 )
@@ -24,9 +26,9 @@ func (sb *SeatBid) Validate() error {
 		return ErrInvalidBids
 	}
 
-	for _, bid := range sb.Bids {
-		if err := bid.Validate(); err != nil {
-			return err
+	for i := range sb.Bids {
+		if err := sb.Bids[i].Validate(); err != nil {
+			return fmt.Errorf("invalid bid: %w", err)
 		}
 	}
 

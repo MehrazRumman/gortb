@@ -118,14 +118,14 @@ if err := req.Validate(); err != nil {
 
 | Object | Rules enforced |
 | --- | --- |
-| `BidRequest` | `ID` and at least one `Imp` are required; exactly one of `Site` or `App` must be set; `App` and every `Imp` are validated |
+| `BidRequest` | `ID` and at least one `Imp` are required; exactly one of `Site` or `App` must be set; `Imp` IDs must be unique; `App` and every `Imp` are validated |
 | `Imp` | `ID` required; at least one of `Banner`, `Video`, `Audio`, `Native`; `Instl`, `ClickBrowser`, `Secure` must be 0 or 1; `BidFloor` must be non-negative and carry a `BidFloorCur` when positive; nested media, `Metric` and `PMP.Deals` are validated |
 | `Banner` | `W`/`H` or at least one `Format`; `TopFrame` and `VCM` must be 0 or 1; every `ExpDir` value must be 1 to 6 |
-| `Video` | `MIMEs`, `W` and `H` required |
+| `Video` | `MIMEs` required |
 | `Audio` | `MIMEs` required |
 | `Native` | `Request` required |
 | `Metric` | `Type` required |
-| `App` | `ID` required; `PrivacyPolicy` and `Paid` must be 0 or 1 |
+| `App` | `PrivacyPolicy` and `Paid` must be 0 or 1 |
 | `Deal` | `ID` required |
 | `BidResponse` | `ID` required; every `SeatBid` is validated; no `SeatBids` is a valid no-bid |
 | `SeatBid` | at least one `Bid`, each validated |
