@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-16
+
 ### Fixed
 
 - `App.Validate` no longer requires `ID`. OpenRTB 2.5 section 3.2.14 lists it
@@ -82,6 +84,7 @@ All notable changes to this project are documented here. The format follows
 - Initial public release covering the OpenRTB 2.5 object model with
   validation for request and response objects.
 
-[Unreleased]: https://github.com/MehrazRumman/gortb/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/MehrazRumman/gortb/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/MehrazRumman/gortb/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/MehrazRumman/gortb/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/MehrazRumman/gortb/releases/tag/v1.0.1
