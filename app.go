@@ -6,15 +6,21 @@ import (
 
 // Validation errors for App
 var (
-	ErrMissingAppID         = errors.New("app missing required ID")
 	ErrInvalidPrivacyPolicy = errors.New("app privacy policy must be 0 or 1")
 	ErrInvalidPaid          = errors.New("app paid field must be 0 or 1")
+
+	// ErrMissingAppID is no longer returned by App.Validate. OpenRTB 2.5
+	// section 3.2.14 lists app.id as recommended, not required, matching
+	// site.id. It is kept so existing code that references it still compiles.
+	//
+	// Deprecated: an App without an ID is valid.
+	ErrMissingAppID = errors.New("app missing required ID")
 )
 
 // App describes the non-browser application in which the ad will be shown.
 // Only applicable and recommended for native apps (OpenRTB 2.5 section 3.2.14).
 type App struct {
-	ID            string      `json:"id" binding:"required"`
+	ID            string      `json:"id,omitempty"`
 	Name          string      `json:"name,omitempty"`
 	Bundle        string      `json:"bundle,omitempty"`
 	Domain        string      `json:"domain,omitempty"`
@@ -33,11 +39,6 @@ type App struct {
 
 // Validate performs validation on the App object according to OpenRTB 2.5 rules
 func (a *App) Validate() error {
-	// Check required fields
-	if a.ID == "" {
-		return ErrMissingAppID
-	}
-
 	// Validate privacy policy field
 	if a.PrivacyPolicy != 0 && a.PrivacyPolicy != 1 {
 		return ErrInvalidPrivacyPolicy

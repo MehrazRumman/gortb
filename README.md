@@ -125,7 +125,7 @@ if err := req.Validate(); err != nil {
 | `Audio` | `MIMEs` required |
 | `Native` | `Request` required |
 | `Metric` | `Type` required |
-| `App` | `ID` required; `PrivacyPolicy` and `Paid` must be 0 or 1 |
+| `App` | `PrivacyPolicy` and `Paid` must be 0 or 1 |
 | `Deal` | `ID` required |
 | `BidResponse` | `ID` required; every `SeatBid` is validated; no `SeatBids` is a valid no-bid |
 | `SeatBid` | at least one `Bid`, each validated |
