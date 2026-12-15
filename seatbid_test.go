@@ -2,6 +2,7 @@ package gortb
 
 import (
 	"encoding/json"
+	"errors"
 	"testing"
 )
 
@@ -41,6 +42,13 @@ func TestSeatBid(t *testing.T) {
 			},
 			wantErr: ErrInvalidBids,
 		},
+		{
+			name: "invalid bid is wrapped",
+			seatbid: &SeatBid{
+				Bids: []Bid{{ID: "test-bid-1", ImpID: "test-imp-1"}},
+			},
+			wantErr: ErrInvalidPrice,
+		},
 	}
 
 	for _, tt := range tests {
@@ -51,7 +59,7 @@ func TestSeatBid(t *testing.T) {
 					t.Errorf("SeatBid.Validate() error = nil, wantErr = %v", tt.wantErr)
 					return
 				}
-				if err.Error() != tt.wantErr.Error() {
+				if !errors.Is(err, tt.wantErr) {
 					t.Errorf("SeatBid.Validate() error = %v, wantErr = %v", err, tt.wantErr)
 				}
 				return
