@@ -11,6 +11,7 @@ var (
 	ErrMissingImp       = errors.New("bid request missing required impressions")
 	ErrSiteAndApp       = errors.New("bid request cannot contain both site and app")
 	ErrMissingSiteOrApp = errors.New("bid request must contain either site or app")
+	ErrDuplicateImpID   = errors.New("bid request contains duplicate impression IDs")
 )
 
 // BidRequest represents the top-level OpenRTB 2.5 object that contains a bid request.
@@ -88,11 +89,17 @@ func (br *BidRequest) Validate() error {
 		}
 	}
 
-	// Validate each impression
+	// Validate each impression. Impression IDs must be unique within the
+	// request (OpenRTB 2.5 section 3.2.4).
+	seen := make(map[string]struct{}, len(br.Imp))
 	for i := range br.Imp {
 		if err := br.Imp[i].Validate(); err != nil {
 			return fmt.Errorf("invalid impression: %w", err)
 		}
+		if _, dup := seen[br.Imp[i].ID]; dup {
+			return fmt.Errorf("%w: %q", ErrDuplicateImpID, br.Imp[i].ID)
+		}
+		seen[br.Imp[i].ID] = struct{}{}
 	}
 
 	return nil
